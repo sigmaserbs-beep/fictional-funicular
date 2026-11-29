@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandmaster Chess</title>
+<style>
+:root{--bg:#101216;--panel:#1a1d22;--panel2:#22262d;--line:#30343c;--text:#e9ebef;--muted:#9da4af;--blue:#4d9cff;--green:#72c68b;--light:#e8d5b5;--dark:#98744f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif}button{cursor:pointer;border:0;color:inherit;background:var(--panel2);padding:10px 14px;border-radius:9px;font-weight:650}button:hover{filter:brightness(1.15)}button.active,.primary{background:var(--blue);color:#081321}.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{background:#15171b;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:8px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;margin:0 8px 24px}.brand .rook{font-size:36px}.nav{width:100%;text-align:left;background:transparent;padding:13px;border-radius:10px;color:#c8cbd2}.nav.active{background:#26364c;color:#9cc8ff}.nav .emoji{display:inline-block;width:30px;font-size:18px}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.main{padding:22px;min-width:0}.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.search{background:var(--panel);border:1px solid var(--line);padding:13px 16px;border-radius:12px;flex:1;color:var(--muted)}.user-chip{background:var(--panel);padding:10px 13px;border-radius:12px;display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;background:#343b48;border-radius:50%;display:grid;place-items:center;font-size:20px}.page{display:none}.page.show{display:block}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.welcome h1{margin:0 0 5px;font-size:27px}.sub{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.stat .num{font-size:26px;font-weight:800;margin:6px 0}.stat small,.label{color:var(--muted)}.playtypes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.mode{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px;text-align:center}.mode strong{display:block;font-size:18px;margin:6px}.mode.selected{border:1px solid var(--blue)}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px}.panel h2,.panel h3{margin:0 0 12px}.board-wrap{width:min(100%,640px);max-width:640px;margin:0 auto;min-width:0}.board{width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:5px;overflow:hidden;box-shadow:0 8px 28px #0006}.sq{position:relative;width:100%;min-width:0;height:100%;display:grid;place-items:center;padding:0;margin:0;aspect-ratio:1;border-radius:0;background:transparent;font-size:clamp(25px,5.3vw,56px);font-family:"Segoe UI Symbol",serif;line-height:1}.sq.light{background:var(--light)}.sq.dark{background:var(--dark)}.sq.selected{box-shadow:inset 0 0 0 4px #ffe45e}.sq.target:after{content:"";width:22%;height:22%;background:#28794d99;border-radius:50%;position:absolute}.sq.target.capture:after{width:88%;height:88%;background:transparent;border:5px solid #28794d88}.coordinates{font-size:10px;position:absolute;bottom:2px;left:3px;color:#423627;pointer-events:none}.board-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.move-list{max-height:250px;overflow:auto;color:#d6d9df;line-height:2}.moves-grid{display:grid;grid-template-columns:40px 1fr 1fr;gap:3px}.moves-grid span{padding:3px 7px;background:#262a30;border-radius:4px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row .right{margin-left:auto;color:var(--muted)}.puzzleboard{width:min(100%,380px);margin:12px auto}.lesson-card{padding:14px;background:var(--panel2);border-radius:12px;margin-bottom:10px}.pill{font-size:12px;color:#9cc8ff;background:#24344a;padding:5px 8px;border-radius:20px}.profile-head{display:flex;align-items:center;gap:20px;padding:20px;background:var(--panel);border-radius:14px}.profile-head .avatar{width:74px;height:74px;font-size:40px}.profile-head h2{margin:0 0 6px}.settings{display:grid;gap:12px;max-width:500px}.settings input,.settings select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px}.notice{color:var(--muted);font-size:13px;margin-top:10px}.timer{font-size:28px;font-weight:750}.game-area{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}.game-side{display:flex;flex-direction:column}.toast{padding:10px;background:#24334a;border-radius:9px;margin:10px 0;display:none}.toast.show{display:block}.online-banner{background:#253a2b;border:1px solid #3d6346;border-radius:12px;padding:13px;margin-bottom:14px}.puzzle-sample{display:flex;justify-content:center;align-items:center;gap:8px;font-size:22px}.footer{color:var(--muted);font-size:12px;padding:20px 0}.rating{font-size:22px;font-weight:800}
+@media(max-width:1000px){.layout{grid-template-columns:70px 1fr}.sidebar{padding:14px 8px}.brand{justify-content:center;margin:0 0 15px}.brand .brand-text,.nav .nav-text{display:none}.nav{text-align:center;padding:13px 6px}.nav .emoji{width:auto}.sidebar-bottom .nav{text-align:center}.dashboard-grid,.game-area{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.main{padding:12px}.top{flex-wrap:wrap}.search{min-width:100%;order:2}.welcome h1{font-size:22px}.playtypes{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.sq{font-size:clamp(22px,10vw,44px)}}
+
+/* Account/admin demo overlay */
+.auth-screen{position:fixed;inset:0;z-index:9999;background:#101216ee;display:grid;place-items:center;padding:18px}.auth-box{width:min(430px,100%);background:#1a1d22;border:1px solid #30343c;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0008}.auth-box h1{margin:0 0 6px}.auth-box p{color:#9da4af}.auth-box input{width:100%;padding:12px;margin:7px 0;background:#22262d;color:#e9ebef;border:1px solid #30343c;border-radius:9px}.auth-box button{width:100%;margin-top:9px}.auth-tabs{display:flex;gap:8px;margin:12px 0}.auth-tabs button{flex:1}.admin-card{background:#1a1d22;border:1px solid #30343c;border-radius:14px;padding:16px;margin-bottom:12px}.admin-user{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #30343c}.admin-user:last-child{border:0}.admin-user .meta{flex:1}.danger{background:#6b2528}.auth-error{color:#ff9494;min-height:20px;font-size:13px}
+
+
+/* Board sizing fix: keep each tile square and prevent button defaults from stretching the grid. */
+.game-area{grid-template-columns:minmax(0,1fr) minmax(230px,270px);align-items:start}
+.game-area>.panel,.game-side,.board-wrap,.board{min-width:0;width:100%}
+.board{height:auto;max-width:640px}
+.sq{min-width:0;padding:0!important;border-radius:0!important;overflow:hidden;font-size:clamp(24px, min(5vw, 5vh), 60px);font-family:"DejaVu Sans","Segoe UI Symbol",serif;line-height:1;user-select:none;-webkit-user-select:none;text-shadow:0 2px 3px #0005;transition:background .12s,transform .12s}.sq:active{transform:scale(.96)}.sq.white-piece{color:#fffdf4;text-shadow:0 1px 2px #4a3828,0 0 2px #30251b}.sq.black-piece{color:#202124;text-shadow:0 1px 2px #fff8e8,0 0 2px #fff5e3}.sq .coordinates{font-size:10px;text-shadow:none;opacity:.85}
+@media(max-width:1000px){.game-area{grid-template-columns:minmax(0,1fr)}.game-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:600px){.game-side{grid-template-columns:1fr}.board-wrap{max-width:100%}.sq{font-size:clamp(20px,10vw,44px)}}
+
+/* FINAL FIX: board must be a true square and never stretch to panel width */
+.game-area{grid-template-columns:minmax(0,1fr) minmax(230px,270px)!important;align-items:start!important}
+.game-area>section.panel{min-width:0!important}
+.board-wrap{width:min(100%,640px)!important;max-width:640px!important;margin:0 auto!important;min-width:0!important}
+.board#board{display:grid!important;width:100%!important;max-width:640px!important;height:auto!important;aspect-ratio:1/1!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-template-rows:repeat(8,minmax(0,1fr))!important;grid-auto-flow:row!important;overflow:hidden!important}
+.board .sq{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;font-size:clamp(24px,5.2vw,58px)!important;line-height:1!important;position:relative!important}
+.board .sq .coordinates{position:absolute!important;font-size:clamp(8px,1vw,11px)!important;line-height:1!important;bottom:2px!important;left:3px!important;pointer-events:none!important}
+@media(max-width:1000px){.game-area{grid-template-columns:minmax(0,1fr)!important}.board-wrap{max-width:min(100%,640px)!important}}
+@media(max-width:600px){.board-wrap{max-width:100%!important}.board .sq{font-size:clamp(20px,9vw,44px)!important}}
+
+/* Stable board rendering: every board update must retain exactly 64 equal cells. */
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1/1;width:100%;height:auto;}
+#board>.sq{min-width:0;min-height:0;width:100%;height:100%;box-sizing:border-box;}
+#board>.sq:focus{outline:none;}
+#board>.sq:focus-visible{outline:3px solid #4d9cff;outline-offset:-3px;}
+
+/* High-contrast Staunton-style SVG chess pieces with restrained motion */
+.piece-token{display:grid;width:88%;height:88%;place-items:center;position:relative;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 2px #0008);}
+.piece-svg{display:block;width:100%;height:100%;overflow:visible;}
+.white-piece .piece-svg{--piece-fill:#fff9e9;--piece-stroke:#5b4935;}
+.black-piece .piece-svg{--piece-fill:#292c31;--piece-stroke:#08090b;}
+.piece-svg .body{fill:var(--piece-fill);stroke:var(--piece-stroke);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;}
+.piece-svg .detail{fill:none;stroke:var(--piece-stroke);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.piece-token.move-arrive{animation:pieceSettle .12s ease-out both;}
+@keyframes pieceSettle{0%{transform:scale(.94)}70%{transform:scale(1.025)}100%{transform:scale(1)}}
+.sq.last-from,.sq.last-to{box-shadow:inset 0 0 0 3px #e7c84a}
+.sq{transition:background-color .1s,box-shadow .1s}
+@media(prefers-reduced-motion:reduce){.piece-token.move-arrive{animation:none!important}.sq{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="layout"><aside class="sidebar">
+<div class="brand"><span class="rook">♜</span><span class="brand-text">Grandmaster<br>Chess</span></div>
+<button class="nav active" data-page="home"><span class="emoji">▶</span><span class="nav-text">Play</span></button>
+<button class="nav" data-page="puzzles"><span class="emoji">♟</span><span class="nav-text">Puzzles</span></button>
+<button class="nav" data-page="learn"><span class="emoji">🎓</span><span class="nav-text">Learn</span></button>
+<button class="nav" data-page="watch"><span class="emoji">▣</span><span class="nav-text">Watch</span></button>
+<button class="nav" data-page="leaderboard"><span class="emoji">🏆</span><span class="nav-text">Leaderboard</span></button>
+<button class="nav" data-page="friends"><span class="emoji">♙♙</span><span class="nav-text">Friends</span></button><button class="nav" id="adminNav" data-page="admin" style="display:none"><span class="emoji">🛡</span><span class="nav-text">Admin</span></button>
+<div class="sidebar-bottom"><button class="nav" data-page="profile"><span class="emoji">👤</span><span class="nav-text">Profile</span></button><button class="nav" data-page="settings"><span class="emoji">⚙</span><span class="nav-text">Settings</span></button></div>
+</aside><main class="main"><div class="top"><div class="search">⌕ &nbsp;Search players, lessons or openings…</div><div class="user-chip" onclick="showPage('profile')"><div class="avatar" id="topAvatar">♟</div><div><strong id="topName">Marko</strong><span class="pill" id="ownerBadge" style="display:none">Owner</span><div class="label" id="topRating">1200 Elo</div></div></div></div>
+<div id="home" class="page show"><div class="welcome"><div><h1>Welcome back, <span id="welcomeName">GrandRookChess</span></h1><div class="sub">Ready for your next game?</div></div><button class="primary" onclick="startGame('bot')">Play a game</button></div>
+<div class="cards"><div class="stat"><small>Blitz rating</small><div class="num" id="blitzStat">1200</div><small>♟ Provisional</small></div><div class="stat"><small>Rapid rating</small><div class="num" id="rapidStat">1200</div><small>♟ Provisional</small></div><div class="stat"><small>Games played</small><div class="num" id="gamesStat">0</div><small>Total games</small></div><div class="stat"><small>Win rate</small><div class="num" id="winStat">—</div><small>Since starting</small></div></div>
+<h2>Choose a time control</h2><div class="playtypes"><div class="mode selected" data-time="1"><span>⚡</span><strong>Bullet</strong><small>1 + 0</small></div><div class="mode" data-time="3"><span>⚡</span><strong>Blitz</strong><small>3 + 0</small></div><div class="mode" data-time="10"><span>⏱</span><strong>Rapid</strong><small>10 + 0</small></div><div class="mode" data-time="30"><span>⌛</span><strong>Classical</strong><small>30 + 0</small></div></div>
+<div class="dashboard-grid"><section class="panel"><h2>Play chess</h2><div class="row"><button class="primary" onclick="startGame('bot')">♟ Play vs Computer</button><span class="right">Practice anytime</span></div><div class="row"><button onclick="startGame('local')">♙ Local 2 Player</button><span class="right">Same device</span></div><div class="row"><button onclick="onlineNotice()">🌐 Find Online Game</button><span class="right">Live matchmaking</span></div><div id="homeToast" class="toast"></div></section><section class="panel"><div class="section-title"><h2>Recent games</h2><button onclick="showPage('history')">See all</button></div><div id="recentGames"><div class="sub">Your finished games appear here.</div></div></section></div>
+</div>
+<div id="game" class="page"><div class="welcome"><div><h1 id="gameHeading">Game</h1><div class="sub" id="gameSub">Play a game</div></div><button onclick="showPage('home')">← Home</button></div><div class="game-area"><section class="panel"><div class="section-title"><span id="blackLabel">Computer / Black</span><span class="timer" id="blackClock">10:00</span></div><div class="board-wrap"><div class="board" id="board"></div></div><div class="section-title" style="margin-top:12px"><span id="whiteLabel">You / White</span><span class="timer" id="whiteClock">10:00</span></div><div class="board-controls"><button onclick="undoMove()">↶ Undo</button><button onclick="flipBoard()">⇅ Flip</button><button onclick="resetGame()">↻ New game</button><button onclick="resignGame()">Resign</button></div><div id="gameToast" class="toast"></div></section><aside class="game-side"><section class="panel"><h3>Moves</h3><div id="moveList" class="move-list">Moves will appear here.</div></section><section class="panel"><h3>Game info</h3><div class="row"><span>Mode</span><span class="right" id="modeLabel">Blitz</span></div><div class="row"><span>Status</span><span class="right" id="turnLabel">White to move</span></div><p class="notice" id="gameInfoNotice">Legal chess rules · online games use server validation.</p></section></aside></div></div>
+<div id="puzzles" class="page"><div class="welcome"><div><h1>Puzzles</h1><div class="sub">Train your tactical vision</div></div></div><section class="panel"><span class="pill">Daily Puzzle</span><h2 style="margin-top:12px">Find the best move</h2><div class="puzzle-sample">♜ &nbsp; ♞ &nbsp; ♛ &nbsp; ♚</div><p>Try a tactical challenge. Puzzle feature preview — more puzzles and streak tracking can be connected in a future version.</p><button class="primary" onclick="puzzleMessage()">Start puzzle</button><div id="puzzleToast" class="toast"></div></section><div class="dashboard-grid"><section class="panel"><h2>Training categories</h2><div class="row">Forks <span class="right">Learn to attack two targets</span></div><div class="row">Pins <span class="right">Restrict pieces</span></div><div class="row">Skewers <span class="right">Line up valuable pieces</span></div><div class="row">Mate patterns <span class="right">Recognize checkmates</span></div></section><section class="panel"><h2>Puzzle stats</h2><div class="stat"><small>Puzzle rating</small><div class="num">1200</div><small>Demo value</small></div></section></div></div>
+<div id="learn" class="page"><div class="welcome"><div><h1>Learn chess</h1><div class="sub">Build your game, one lesson at a time</div></div></div><div class="dashboard-grid"><section class="panel"><h2>Opening basics</h2><div class="lesson-card"><span class="pill">Beginner</span><h3>Opening principles</h3><p>Control the centre, develop your minor pieces, and protect your king.</p><button onclick="lessonAlert('Opening principles: aim for the centre, develop knights and bishops, castle early when safe.')">Start lesson</button></div><div class="lesson-card"><h3>Italian Game</h3><p>1. e4 e5 2. Nf3 Nc6 3. Bc4</p><button onclick="lessonAlert('Italian Game: 1.e4 e5 2.Nf3 Nc6 3.Bc4. White develops quickly and targets f7.')">Explore opening</button></div><div class="lesson-card"><h3>Queen's Gambit</h3><p>1. d4 d5 2. c4</p><button onclick="lessonAlert('Queen’s Gambit: 1.d4 d5 2.c4. White offers a pawn to challenge the centre.')">Explore opening</button></div></section><section class="panel"><h2>Training path</h2><div class="row">1. Piece movement <span class="right">Beginner</span></div><div class="row">2. Check and checkmate <span class="right">Beginner</span></div><div class="row">3. Opening principles <span class="right">Beginner</span></div><div class="row">4. Tactics <span class="right">Intermediate</span></div><div class="row">5. Endgames <span class="right">Intermediate</span></div></section></div></div>
+<div id="watch" class="page"><h1>Watch</h1><section class="panel"><h2>Featured games</h2><p class="sub">Live game broadcasts and spectating will be available once multiplayer services are connected.</p><div class="row">Grandmaster games <span class="right">Coming soon</span></div><div class="row">Tournament broadcasts <span class="right">Coming soon</span></div></section></div>
+<div id="leaderboard" class="page"><h1>Leaderboard</h1><section class="panel"><h2>Top players (demo)</h2><div class="row">🥇 BoardMaster <span class="right">2840</span></div><div class="row">🥈 KnightStorm <span class="right">2765</span></div><div class="row">🥉 EndgameAce <span class="right">2701</span></div><div class="row">4. TacticFox <span class="right">2630</span></div><div class="notice">Example leaderboard entries only; not connected to real players.</div></section></div>
+<div id="friends" class="page"><h1>Friends</h1><section class="panel"><h2>Friends list</h2><p>Friend requests and online presence require accounts and a multiplayer backend.</p><div class="row">Add friend <span class="right"><button onclick="lessonAlert('Friend system preview. Backend needed to search and add real users.')">Find players</button></span></div></section></div>
+<div id="profile" class="page"><h1>Player profile</h1><section class="panel profile-head"><div class="avatar" id="profileAvatar">♟</div><div><h2 id="profileName">GrandRookChess</h2><div class="sub">Member of Grandmaster Chess</div><div class="rating">1200 Elo</div></div></section><div class="cards" style="margin-top:14px"><div class="stat"><small>Games</small><div class="num" id="profileGames">0</div></div><div class="stat"><small>Wins</small><div class="num" id="profileWins">0</div></div><div class="stat"><small>Losses</small><div class="num" id="profileLosses">0</div></div><div class="stat"><small>Draws</small><div class="num" id="profileDraws">0</div></div></div><section class="panel"><h2>ELO ratings</h2><div class="cards"><div class="stat"><small>Bullet</small><div class="num" id="profileBulletElo">1200</div></div><div class="stat"><small>Blitz</small><div class="num" id="profileBlitzElo">1200</div></div><div class="stat"><small>Rapid</small><div class="num" id="profileRapidElo">1200</div></div><div class="stat"><small>Classical</small><div class="num" id="profileClassicalElo">1200</div></div></div><div class="notice">Ratings change after completed games against the computer. Local two-player games are unrated.</div></section><section class="panel"><h2>Game history</h2><div id="profileHistory" class="sub">No games yet.</div></section></div>
+<div id="history" class="page"><h1>Game history</h1><section class="panel"><div id="historyList">No games played yet.</div><button onclick="clearHistory()">Clear history</button></section></div>
+<div id="settings" class="page"><h1>Settings</h1><section class="panel settings"><label>Username</label><input id="nameInput" value="GrandRookChess" maxlength="20"><label>Avatar emoji</label><input id="avatarInput" value="♟" maxlength="3"><label>Board theme</label><select id="boardTheme"><option value="classic">Classic wood</option><option value="green">Green</option><option value="blue">Blue</option></select><button class="primary" onclick="saveSettings()">Save settings</button><div class="notice">Saved locally in this browser. No account or server is connected.</div></section></div>
+<div id="admin" class="page"><h1>Admin dashboard</h1><p class="sub">Local demo administration — accounts on this device only.</p><div class="cards"><div class="stat"><small>Total accounts</small><div class="num" id="adminCount">0</div></div><div class="stat"><small>Admin access</small><div class="num">Active</div></div></div><section class="panel"><h2>Account management</h2><div id="adminAccounts"></div></section><section class="panel"><button onclick="logout()">Log out</button></section><section class="panel"><h2>Create account</h2><div class="settings"><input id="adminNewName" placeholder="Username" maxlength="20"><input id="adminNewEmail" placeholder="Email"><input id="adminNewPass" type="password" placeholder="Temporary password"><button class="primary" onclick="adminCreateAccount()">Create account</button><div id="adminMsg" class="notice"></div></div></section></div>
+<div class="footer">Grandmaster Chess · Online platform preview</div></main></div>
+<div class="auth-screen" id="authScreen"><div class="auth-box"><div style="font-size:40px">♜</div><h1>Grandmaster Chess</h1><p id="authCaption">Sign in with your email</p><div class="auth-tabs"><button onclick="setAuthMode('login')">Login</button><button onclick="setAuthMode('signup')">Create account</button></div><input id="authName" placeholder="Choose username" autocomplete="username" style="display:none"><input id="authEmail" type="email" placeholder="Email address" autocomplete="email"><input id="authPass" type="password" placeholder="Password" autocomplete="current-password"><button class="primary" onclick="submitAuth()" id="authSubmit">Login</button><div class="auth-error" id="authError"></div><div class="notice">Accounts are handled by secure server-side authentication. Never share your password.</div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let authMode='login',session=null,accounts=[],profile=null,socket=null,onlineRoom=null,onlineColor=null;
+let supabaseClient=null,authReady=false;
+async function initAuth(){
+  try{
+    const cfg=await fetch('/api/config').then(r=>r.json());
+    if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw new Error('Server administrator has not configured Supabase yet.');
+    supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+    const {data}=await supabaseClient.auth.getSession();session=data.session;
+    if(session)await enterApp();else document.getElementById('authScreen').style.display='grid';
+    authReady=true;
+  }catch(e){document.getElementById('authCaption').textContent='Guest mode';document.getElementById('authError').textContent='Local games are available. Add the Supabase environment variables on Render to enable secure accounts and online multiplayer.';document.getElementById('authScreen').style.display='none';toast('homeToast','Guest mode · local games work; configure Supabase for accounts and online multiplayer.');}
+}
+function setAuthMode(mode){authMode=mode;document.getElementById('authName').style.display=mode==='signup'?'block':'none';document.getElementById('authEmail').style.display='block';document.getElementById('authCaption').textContent=mode==='signup'?'Create your Grandmaster Chess account':'Sign in with your email';document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Login';document.getElementById('authError').textContent='';}
+async function submitAuth(){
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPass').value,username=document.getElementById('authName').value.trim(),err=document.getElementById('authError');
+ if(!supabaseClient){err.textContent='Authentication is not configured on the server yet.';return;}
+ if(!email||!password){err.textContent='Enter your email and password.';return;}
+ err.textContent='Please wait…';
+ try{
+  let result;
+  if(authMode==='signup'){
+   if(username.length<3||username.length>20){err.textContent='Username must be 3–20 characters.';return;}
+   result=await supabaseClient.auth.signUp({email,password,options:{data:{username,display_name:username}}});
+   if(result.error)throw result.error;
+   if(!result.data.session){err.textContent='Check your email to confirm your account, then log in.';return;}
+   session=result.data.session;
+  }else{result=await supabaseClient.auth.signInWithPassword({email,password});if(result.error)throw result.error;session=result.data.session;}
+  await enterApp();
+ }catch(e){err.textContent=e.message||'Could not sign in.';}
+}
+async function enterApp(){
+ if(!session&&supabaseClient){const r=await supabaseClient.auth.getSession();session=r.data.session;}
+ if(!session){document.getElementById('authScreen').style.display='grid';return;}
+ const token=session.access_token;
+ const response=await fetch('/api/me',{headers:{Authorization:'Bearer '+token}});
+ if(!response.ok){document.getElementById('authError').textContent='Account profile is still being created. Confirm your email and try again.';return;}
+ profile=await response.json();
+ document.getElementById('authScreen').style.display='none';
+ user.name=profile.display_name||profile.username;user.avatar='♟';
+ const isOwner=profile.role==='owner';document.getElementById('ownerBadge').style.display=isOwner?'inline-flex':'none';document.getElementById('adminNav').style.display=isOwner?'block':'none';
+ document.getElementById('admin')?.querySelector('.sub')?.replaceChildren(document.createTextNode('Private Owner administration · server-authorized access'));
+ if(isOwner){const r=await fetch('/api/owner/check',{headers:{Authorization:'Bearer '+token}});if(r.ok)showOwnerDashboard();}
+ updateUser();connectRealtime();
+}
+function showOwnerDashboard(){document.getElementById('adminCount').textContent='—';document.getElementById('adminAccounts').textContent='Account moderation endpoints are being added.';}
+async function logout(){if(socket){socket.disconnect();socket=null;}onlineRoom=null;onlineColor=null;if(supabaseClient)await supabaseClient.auth.signOut();session=null;profile=null;document.getElementById('authScreen').style.display='grid';}
+function currentAccount(){return profile;}
+function renderAdmin(){if(profile?.role==='owner')showOwnerDashboard();}
+function toggleAccount(){lessonAlert('Account moderation API is not enabled yet.');}
+function deleteAccount(){lessonAlert('Account deletion API is not enabled yet.');}
+function adminCreateAccount(){lessonAlert('Use the secure email registration form to create accounts.');}
+function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+initAuth();
+let chess,selected=null,flipped=false,lastMove=null,gameMode='bot',chosenTime=10,clockTimer=null,secsWhite=600,secsBlack=600,gameActive=false,botThinking=false;
+let user=JSON.parse(localStorage.getItem('gmUser')||'{"name":"GrandRookChess","avatar":"♟","theme":"classic"}');let historyGames=JSON.parse(localStorage.getItem('gmHistory')||'[]');
+let eloRatings=JSON.parse(localStorage.getItem('gmEloRatings')||'{"bullet":1200,"blitz":1200,"rapid":1200,"classical":1200}');
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id)?.classList.add('show');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));if(id==='profile')refreshProfile();if(id==='history')renderHistory()}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+document.querySelectorAll('.mode').forEach(m=>m.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('selected'));m.classList.add('selected');chosenTime=Number(m.dataset.time)}));
+function updateUser(){if(profile?.ratings){for(const r of profile.ratings)eloRatings[r.time_control]=r.rating;refreshStats();}['topName','welcomeName','profileName'].forEach(id=>document.getElementById(id).textContent=user.name);['topAvatar','profileAvatar'].forEach(id=>document.getElementById(id).textContent=user.avatar);document.getElementById('topRating').textContent='Blitz '+eloRatings.blitz+' Elo';document.getElementById('ownerBadge').style.display=(profile?.role==='owner')?'inline-flex':'none';}
+function saveSettings(){user.name=document.getElementById('nameInput').value.trim()||'Player';user.avatar=document.getElementById('avatarInput').value.trim()||'♟';user.theme=document.getElementById('boardTheme').value;localStorage.setItem('gmUser',JSON.stringify(user));applyTheme();updateUser();lessonAlert('Settings saved!')}
+function applyTheme(){let themes={classic:['#e8d5b5','#98744f'],green:['#eeeed2','#769656'],blue:['#dee3e6','#6c8eb5']};let [l,d]=themes[user.theme]||themes.classic;document.documentElement.style.setProperty('--light',l);document.documentElement.style.setProperty('--dark',d)}
+function startGame(mode){if(!window.Chess){alert('Chess rules library failed to load. Please check your internet connection and refresh.');return;}gameMode=mode;chess=new Chess();selected=null;flipped=false;lastMove=null;secsWhite=secsBlack=chosenTime*60;gameActive=true;botThinking=false;document.getElementById('gameHeading').textContent=mode==='bot'?'Play vs Computer':mode==='local'?'Local 2 Player':'Online game';document.getElementById('gameSub').textContent=`${chosenTime} minute game · ${mode==='bot'?'You play White':mode==='local'?'Two players, same device':'Demo'}`;document.getElementById('modeLabel').textContent=chosenTime+' min';document.getElementById('whiteLabel').textContent=mode==='local'?'White':'You / White';document.getElementById('blackLabel').textContent=mode==='bot'?'Computer / Black':'Black';renderBoard();renderMoves();updateClock();clearInterval(clockTimer);clockTimer=setInterval(tick,1000);showPage('game');}
+function renderBoard(){
+  if(!chess)return;
+  const boardEl=document.getElementById('board');
+  boardEl.innerHTML='';
+  const files=flipped?'hgfedcba':'abcdefgh';
+  const ranks=flipped?'12345678':'87654321';
+  const legal=selected?chess.moves({square:selected,verbose:true}):[];
+  for(let ri=0;ri<8;ri++){
+    for(let fi=0;fi<8;fi++){
+      const file=files[fi],rank=ranks[ri],square=file+rank;
+      const piece=chess.get(square);
+      const el=document.createElement('button');
+      el.type='button';
+      el.className='sq '+(((fi+ri)%2===0)?'light':'dark');
+      el.dataset.sq=square;
+      el.setAttribute('aria-label',piece?`${piece.color==='w'?'White':'Black'} ${({p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'})[piece.type]} on ${square}`:`Empty ${square}`);
+      if(piece){
+        el.classList.add(piece.color==='w'?'white-piece':'black-piece');
+        const token=document.createElement('span');token.className='piece-token';token.innerHTML=pieceSvg(piece);
+        if(lastMove&&lastMove.to===square){
+          token.classList.add('move-arrive');
+
+        }
+        el.appendChild(token);
+      }
+      if(lastMove&&lastMove.from===square)el.classList.add('last-from');
+      if(lastMove&&lastMove.to===square)el.classList.add('last-to');
+      if(selected===square)el.classList.add('selected');
+      if(legal.some(move=>move.to===square)){
+        el.classList.add('target');
+        if(piece)el.classList.add('capture');
+      }
+      if(fi===0){const coord=document.createElement('span');coord.className='coordinates';coord.textContent=rank;el.appendChild(coord);}
+      if(ri===7){const coord=document.createElement('span');coord.className='coordinates';coord.style.left='auto';coord.style.right='3px';coord.textContent=file;el.appendChild(coord);}
+      el.addEventListener('click',()=>squareClick(square));
+      boardEl.appendChild(el);
+    }
+  }
+}
+function pieceSvg(p){
+  // Original Staunton-inspired vector pieces: solid silhouettes, not font glyphs.
+  const shapes={
+    k:`<path class="body" d="M47 8h6v10h10v6H53v8h-6v-8H37v-6h10zM32 39c0-8 8-12 18-12s18 4 18 12l-5 9H37zM38 48h24l7 29H31zM23 77h54l5 10H18zM14 87h72v7H14z"/>`,
+    q:`<path class="body" d="M20 28l13 13 17-22 17 22 13-13-7 39H27zM32 41h36l-4 8H36zM30 70h40l7 17H23zM17 87h66v7H17z"/><circle class="body" cx="25" cy="19" r="5"/><circle class="body" cx="50" cy="11" r="5"/><circle class="body" cx="75" cy="19" r="5"/><path class="detail" d="M31 58h38"/>`,
+    r:`<path class="body" d="M20 13h14v13h10V13h13v13h10V13h13v23H20zM27 36h46l-5 39H32zM23 75h54l7 12H16zM13 87h74v7H13z"/><path class="detail" d="M33 43v25m17-25v25m17-25v25"/>`,
+    b:`<path class="body" d="M50 12c-10 9-16 17-16 27 0 8 5 13 10 16l-7 20h26l-7-20c5-3 10-8 10-16 0-10-6-18-16-27zM29 75h42l8 12H21zM15 87h70v7H15z"/><path class="detail" d="M58 24L42 49"/>`,
+    n:`<path class="body" d="M25 82c4-12 7-22 5-32-2-13 5-26 19-35l5 12 13-7 2 17-10 10c12 8 17 20 18 35zM19 82h63l5 12H14z"/><path class="detail" d="M54 30l-8 8 13 2M61 48l8 4"/>`,
+    p:`<circle class="body" cx="50" cy="23" r="12"/><path class="body" d="M39 38c-1 9-8 14-10 25l-5 18h52l-5-18c-2-11-9-16-10-25zM24 81h52l8 9H16zM13 90h74v6H13z"/>`
+  };
+  const color=p.color==='w'?'white':'black';
+  return `<svg class="piece-svg ${color}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${shapes[p.type]||shapes.p}</svg>`;
+}
+function squareClick(square){
+  if(!gameActive||botThinking||!chess)return;
+  const clicked=chess.get(square);
+  // Clicking a highlighted destination makes the move. Invalid destinations
+  // do not corrupt the board or remove its 64 squares.
+  if(selected&&selected!==square){
+    const legalMoves=chess.moves({square:selected,verbose:true});
+    if(legalMoves.some(move=>move.to===square)){
+      if(gameMode==='online'){if(chess.turn()!==onlineColor){toast('gameToast','Wait for your turn.');return;}socket.emit('game:move',{room:onlineRoom,from:selected,to:square,promotion:'q'});selected=null;return;}
+      const result=chess.move({from:selected,to:square,promotion:'q'});
+      if(result){lastMove={from:result.from,to:result.to};selected=null;playMoveSound(result);afterMove();return;}
+    }
+  }
+  // Selecting another piece of the side to move changes the selection.
+  if(clicked&&clicked.color===chess.turn())selected=square;
+  else if(selected===square)selected=null;
+  else if(!clicked)selected=null;
+  renderBoard();
+}
+function playMoveSound(move){
+  // Short wooden-style click, synthesized locally; no audio files or downloads needed.
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+    const ctx=playMoveSound.ctx||(playMoveSound.ctx=new AudioCtx());
+    if(ctx.state==='suspended')ctx.resume();
+    const now=ctx.currentTime;
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+    osc.type='triangle';osc.frequency.setValueAtTime(move&&move.flags&&(move.flags.includes('c')||move.flags.includes('e'))?185:245,now);
+    osc.frequency.exponentialRampToValueAtTime(105,now+.075);
+    filter.type='lowpass';filter.frequency.value=1100;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.16,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.11);
+    osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.12);
+    const click=ctx.createOscillator(),cg=ctx.createGain();click.type='square';click.frequency.value=900;cg.gain.setValueAtTime(.035,now);cg.gain.exponentialRampToValueAtTime(.0001,now+.018);click.connect(cg);cg.connect(ctx.destination);click.start(now);click.stop(now+.02);
+  }catch(e){/* Audio is optional if the browser blocks it. */}
+}
+function afterMove(){renderBoard();renderMoves();if(gameMode==='online')return;if(chess.game_over()){finishGame();return;}if(gameMode==='bot'&&chess.turn()==='b'){botThinking=true;setTimeout(botMove,450)} }
+function botMove(){if(!gameActive||chess.game_over())return;let ms=chess.moves({verbose:true});if(!ms.length){finishGame();return;}let best=ms[Math.floor(Math.random()*ms.length)];let captures=ms.filter(m=>m.flags.includes('c')||m.flags.includes('e'));let checks=ms.filter(m=>m.san.includes('+')||m.san.includes('#'));if(captures.length&&Math.random()<.65)best=captures[Math.floor(Math.random()*captures.length)];else if(checks.length)best=checks[Math.floor(Math.random()*checks.length)];const result=chess.move(best);if(result){lastMove={from:result.from,to:result.to};playMoveSound(result);}botThinking=false;afterMove();}
+function renderMoves(){let arr=chess.history(),out='';for(let i=0;i<arr.length;i+=2){out+=`<div class="moves-grid"><span>${Math.floor(i/2)+1}.</span><span>${arr[i]||''}</span><span>${arr[i+1]||''}</span></div>`;}document.getElementById('moveList').innerHTML=out||'Moves will appear here.';document.getElementById('turnLabel').textContent=chess.turn()==='w'?'White to move':'Black to move';}
+function tick(){if(!gameActive||!chess)return;if(chess.turn()==='w')secsWhite--;else secsBlack--;updateClock();if(secsWhite<=0||secsBlack<=0){gameActive=false;clearInterval(clockTimer);toast('gameToast',secsWhite<=0?'Black wins on time':'White wins on time');saveGame(secsWhite<=0?'loss':'win','Time');}}
+function fmt(s){return Math.max(0,s).toString().padStart(2,'0')}
+function updateClock(){document.getElementById('whiteClock').textContent=fmt(Math.floor(secsWhite/60))+':'+fmt(secsWhite%60);document.getElementById('blackClock').textContent=fmt(Math.floor(secsBlack/60))+':'+fmt(secsBlack%60)}
+function finishGame(){gameActive=false;clearInterval(clockTimer);let outcome=chess.in_checkmate()?(chess.turn()==='w'?'loss':'win'): 'draw';let msg=chess.in_checkmate()?(outcome==='win'?'Checkmate — you win!':'Checkmate — computer wins!'):chess.in_draw()?'Draw!':'Game over';toast('gameToast',msg);saveGame(outcome,chess.in_checkmate()?'Checkmate':chess.in_draw()?'Draw':'Game over');}
+function ratingTypeForTime(minutes){return minutes<=1?'bullet':minutes<=3?'blitz':minutes<=10?'rapid':'classical'}
+function saveGame(result,reason){
+  const rated=gameMode==='bot';
+  const ratingType=ratingTypeForTime(chosenTime);
+  const eloBefore=eloRatings[ratingType]||1200;
+  let eloChange=0;
+  // Local demo rating: +12 for a win, -12 for a loss, 0 for a draw.
+  if(rated){eloChange=result==='win'?12:result==='loss'?-12:0;eloRatings[ratingType]=Math.max(100,eloBefore+eloChange);localStorage.setItem('gmEloRatings',JSON.stringify(eloRatings));}
+  const g={date:new Date().toLocaleString(),result,reason,moves:chess?chess.history().join(' '):'',time:chosenTime,rated,ratingType,eloBefore,eloAfter:eloRatings[ratingType]||eloBefore,eloChange};
+  historyGames.unshift(g);localStorage.setItem('gmHistory',JSON.stringify(historyGames));refreshStats();renderHistory();updateUser();
+  if(rated){const delta=eloChange>0?'+'+eloChange:String(eloChange);toast('gameToast',`${result.toUpperCase()} · ${ratingType.toUpperCase()} ${delta} ELO · now ${g.eloAfter}`);}
+}
+function undoMove(){if(!chess||!gameActive)return;if(gameMode==='bot'&&chess.history().length>=2){chess.undo();chess.undo()}else chess.undo();selected=null;lastMove=null;renderBoard();renderMoves();}
+function flipBoard(){flipped=!flipped;renderBoard()}
+function resetGame(){startGame(gameMode)}
+function resignGame(){if(!gameActive)return;gameActive=false;clearInterval(clockTimer);toast('gameToast','You resigned. Computer wins.');saveGame('loss','Resignation')}
+function refreshStats(){let total=historyGames.length,w=historyGames.filter(g=>g.result==='win').length,l=historyGames.filter(g=>g.result==='loss').length,d=historyGames.filter(g=>g.result==='draw').length;document.getElementById('gamesStat').textContent=total;document.getElementById('winStat').textContent=total?Math.round(w/total*100)+'%':'—';document.getElementById('profileGames').textContent=total;document.getElementById('profileWins').textContent=w;document.getElementById('profileLosses').textContent=l;document.getElementById('profileDraws').textContent=d;document.getElementById('blitzStat').textContent=eloRatings.blitz;document.getElementById('rapidStat').textContent=eloRatings.rapid;document.getElementById('profileBulletElo').textContent=eloRatings.bullet;document.getElementById('profileBlitzElo').textContent=eloRatings.blitz;document.getElementById('profileRapidElo').textContent=eloRatings.rapid;document.getElementById('profileClassicalElo').textContent=eloRatings.classical;}
+function refreshProfile(){refreshStats();document.getElementById('profileHistory').innerHTML=historyGames.slice(0,5).map(g=>{let delta=g.rated?(g.eloChange>0?'+'+g.eloChange:String(g.eloChange))+' ELO':'Unrated';return `<div class="row"><span>${g.result==='win'?'🟢':g.result==='loss'?'🔴':'⚪'} ${g.reason} · ${delta}</span><span class="right">${g.date}</span></div>`}).join('')||'No games yet.'}
+function renderHistory(){let el=document.getElementById('historyList');el.innerHTML=historyGames.map(g=>{let delta=g.rated?(g.eloChange>0?'+'+g.eloChange:String(g.eloChange))+' '+String(g.ratingType||'').toUpperCase()+' ELO · '+g.eloAfter:'Unrated';return `<div class="row"><span>${g.result==='win'?'🟢':g.result==='loss'?'🔴':'⚪'} ${g.result.toUpperCase()} · ${g.reason}</span><span class="right">${g.date}</span></div><div class="notice">${delta}</div><div class="notice">${g.moves||'No moves saved'}</div>`}).join('')||'No games played yet.'}
+function clearHistory(){if(confirm('Delete your saved game history?')){historyGames=[];localStorage.removeItem('gmHistory');refreshStats();renderHistory();refreshProfile()}}
+function toast(id,msg){let el=document.getElementById(id);el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000)}
+function connectRealtime(){if(!session||socket?.connected)return;socket=io({auth:{token:session.access_token}});socket.on('connect_error',e=>toast('homeToast','Online service: '+e.message));socket.on('queue:waiting',()=>toast('homeToast','Searching for an opponent…'));socket.on('game:started',data=>{onlineRoom=data.room;onlineColor=data.color;gameMode='online';chess=new Chess(data.fen);selected=null;flipped=onlineColor==='b';gameActive=true;document.getElementById('gameHeading').textContent='Online Match';document.getElementById('gameSub').textContent='Live match · '+(onlineColor==='w'?'You are White':'You are Black');document.getElementById('whiteLabel').textContent='White';document.getElementById('blackLabel').textContent='Black';document.getElementById('gameInfoNotice').textContent='Moves are validated by the game server.';renderBoard();renderMoves();showPage('game');});socket.on('game:state',data=>{if(!chess)return;chess.load(data.fen);selected=null;renderBoard();renderMoves();if(data.over)gameActive=false;});socket.on('game:illegal',()=>toast('gameToast','That move is not legal.'));socket.on('game:finished',d=>{gameActive=false;toast('gameToast','Game finished: '+d.result);});}
+function onlineNotice(){if(!session){toast('homeToast','Sign in first to play online.');return;}if(!socket?.connected){connectRealtime();setTimeout(()=>{if(socket?.connected)socket.emit('queue:join',{timeControl:'rapid'});},800);}else socket.emit('queue:join',{timeControl:'rapid'});toast('homeToast','Searching for an opponent…');}
+function puzzleMessage(){toast('puzzleToast','Puzzle mode is a preview in this prototype. The next build can include real puzzle positions, move validation and rating tracking.')}
+function lessonAlert(msg){alert(msg)}
+updateUser();applyTheme();refreshStats();
+</script></body></html>
